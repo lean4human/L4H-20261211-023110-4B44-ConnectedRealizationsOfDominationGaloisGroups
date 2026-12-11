@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023110-4B44-ConnectedRealizationsOfDominationGaloisGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "If a finite group $\\Gamma$ is isomorphic to $\\operatorname{Gal}_{\\mathbb Q}(D(G,x))$ for some finite simple graph $G$, must there exist a finite connected simple graph $H$ such that $\\operatorname{Gal}_{\\mathbb Q}(D(H,x))\\cong\\Gamma$?",
+          "title": "Connected realizations of Galois groups of domination polynomials",
+          "value": "The question asks whether allowing disconnected graphs enlarges the class of Galois groups of domination polynomials."
+        },
+        "zh": {
+          "statement": "如果有限群 $\\Gamma$ 与某个有限简单图 $G$ 的 $\\operatorname{Gal}_{\\mathbb Q}(D(G,x))$ 同构，是否一定存在有限连通简单图 $H$，使得 $\\operatorname{Gal}_{\\mathbb Q}(D(H,x))\\cong\\Gamma$？",
+          "title": "支配多项式伽罗瓦群的连通图实现",
+          "value": "这个问题问的是，允许使用非连通图是否会扩大支配多项式能够实现的伽罗瓦群的范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Question 2 in Section 4.2, Connected products for domination polynomials, on page 14 of arXiv version 2611.37797v1.",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed Question 2 in the cited paper.",
+        "revision": "1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
+        "sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b"
+      },
+      "state": "preparing",
+      "target_digest": "17758c120ad9d6bcb6bd3447d79ee00dc7ae843f45c4fc39042f0bca5a8c948e"
+    }
+  }
 }
