@@ -24,6 +24,30 @@
           "value": "这个问题问的是，允许使用非连通图是否会扩大支配多项式能够实现的伽罗瓦群的范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph on zero vertices has domination polynomial one and the one-vertex connected graph has domination polynomial equal to the indeterminate. Both have trivial Galois groups. For a connected input, reuse the input with identity isomorphism.",
+        "correspondence": {
+          "conclusion": "There is some finite connected simple graph whose entire rational domination polynomial has a splitting-field Galois group isomorphic to that of the input graph.",
+          "correspondence": "Apply the graph-indexed form to any realization and compose the group isomorphisms to get the source form. Conversely, use the input graph’s own finite Galois group as the group in the source question. Relabel finite vertex sets by finite ordinals.",
+          "definitions": "Section 4 counts dominating vertex subsets by their cardinalities. Section 2 takes the group of rational automorphisms of the splitting field, which is the group of the entire polynomial.",
+          "hypotheses": "The input is any finite simple graph already witnessing realizability of its own domination Galois group. Its connectedness and its number of components are unrestricted.",
+          "reviewer": "site-review-Ahu4KF_aD2pjP0aQge1Sho4CSyuetemIyF-cSfxYz-0",
+          "scope": "This is the independently posed Question 2 by Cosme-Álvarez and Zenteno. The chromatic analogue, the conditional construction in Proposition 4.6, and individual irreducible-factor realizations have different scopes.",
+          "source_statement": "Page 14, Section 4.2, Question 2 of arXiv version 2611.37797v1 asks whether every group already realizable by a domination polynomial has a realization by a connected graph."
+        },
+        "dependencies": "The frozen Lean text imports only Mathlib. Its graph types, finite enumeration, rational polynomials and polynomial Galois groups are standard objects. Proposition 4.6 supplies context and is unnecessary for the formulation.",
+        "domains": "Both graphs are finite, simple and undirected. Their vertex counts vary independently. The coefficients and the base field for the splitting-field Galois groups are rational.",
+        "evidence": {
+          "audit_sha256": "eec469e5b2b1345dcc0351a5b6eb7eccd3553ca1973e7c7ac6890d4e6a6fa10e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "126a3d9cadec25f916c3ddeed71e0d66d99f3daf2b5e214df5df3b3213ec089d"
+        },
+        "nonvacuity": "The full vertex set always dominates, including the empty vertex set of the empty graph. Disconnected inputs are admitted. A fixed one-vertex output covers only the trivial group, leaving the general connected realization obligation.",
+        "preparer": "site-publication-1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
+        "reviewer": "site-review-Ahu4KF_aD2pjP0aQge1Sho4CSyuetemIyF-cSfxYz-0",
+        "source_sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b",
+        "target_digest": "17758c120ad9d6bcb6bd3447d79ee00dc7ae843f45c4fc39042f0bca5a8c948e"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
         "sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17758c120ad9d6bcb6bd3447d79ee00dc7ae843f45c4fc39042f0bca5a8c948e"
     }
   }

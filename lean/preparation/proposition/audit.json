@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The input graph may already be connected or may have isolated vertices. The zero-vertex graph has a trivial group which the connected one-vertex graph realizes.",
+      "clause": "input-realization",
+      "conclusion": "From a witness for the input graph, compose and if necessary invert the two group isomorphisms to recover a witness for the original prescribed group.",
+      "definitions": "Relabeling the vertices transports domination and cardinality bijectively, so it preserves the domination polynomial and hence its Galois group.",
+      "dependencies": "This change of quantification uses finite-vertex relabeling and the finiteness of the Galois group of a rational polynomial splitting field.",
+      "hypotheses": "The paper’s hypothesis is that the prescribed group has a graph realization. Starting with its realization graph discharges that hypothesis without requiring input connectivity.",
+      "nonvacuity": "Finite simple graphs include connected and disconnected inputs and some have nontrivial Galois group, so the universal scope cannot be reduced to trivial-group realizations.",
+      "quantifiers": "Every finite simple input graph is covered by a natural vertex count and a graph on the corresponding finite ordinal. The graph parameter indexes all groups that are already realizable.",
+      "scope_and_credit": "This clause is the premise of Cosme-Álvarez and Zenteno’s Question 2, which only asks about groups with an existing domination realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is retained for every graph. The empty set is retained only for the graph with no vertices, and every isolated vertex must be in each retained set.",
+      "clause": "dominating-sets",
+      "conclusion": "The filter retains exactly the ordinary dominating sets from Section 4 and supplies the summation domain for both input and witness.",
+      "definitions": "The disjunction of membership and existence of an adjacent member is equivalent to the paper’s condition on outside vertices. A finite subset has no repeated vertices.",
+      "dependencies": "The filter uses the finite type of vertex subsets and classical decidability of the predicate. It has no dependence on any graph realization theorem.",
+      "hypotheses": "The domain is the vertex set of a finite simple undirected graph. Adjacency is the graph relation and no condition is imposed on the graph induced by the subset.",
+      "nonvacuity": "There is at least one retained set in every graph because the full vertex set makes the membership disjunct true at every vertex.",
+      "quantifiers": "The filter ranges over every finite vertex subset and tests every vertex. For a vertex outside the subset it requires a neighbor that belongs to that subset.",
+      "scope_and_credit": "The retained subsets implement the ordinary domination definition in Section 4 of the cited paper, which Cosme-Álvarez and Zenteno use in Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty dominating subset of the empty graph contributes one. The full subset gives the unique term of top degree for a nonempty graph.",
+      "clause": "weighted-polynomial",
+      "conclusion": "The resulting polynomial is exactly the domination polynomial defined by the source’s cardinality coefficients, with all cardinality coefficients embedded into the rationals.",
+      "definitions": "The summand is the polynomial indeterminate to the cardinality of the subset, with unit coefficient in the rationals. Adding the terms gives the whole polynomial.",
+      "dependencies": "Finite summation and rational polynomial powers come from Mathlib. The equivalence with the printed formula follows by collecting like degrees.",
+      "hypotheses": "There is no irreducibility or monicity premise. The graph is finite, and the polynomial is defined with rational coefficients for use in its splitting field.",
+      "nonvacuity": "All coefficients count subsets and are nonnegative integers embedded into the rationals. The contribution from the full vertex set ensures the polynomial is nonzero.",
+      "quantifiers": "For each graph, each dominating subset contributes once. Grouping the terms by subset cardinality gives the coefficient counts of Section 4.",
+      "scope_and_credit": "The formula implements the standard domination polynomial recalled in Section 4. Keeping the rational factor omitted in some examples of the paper preserves the splitting field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rational constant or polynomial splitting over the rationals gives the trivial group. Adding or keeping rational linear factors introduces no new splitting-field extension.",
+      "clause": "splitting-field-galois-group",
+      "conclusion": "The isomorphism identifies the two complete splitting-field groups up to abstract group type. Its inverse is available, as required when comparing the two realizations of a prescribed group.",
+      "definitions": "The polynomial Galois group is the automorphism group of its splitting field over the rationals. The multiplicative equivalence is abstract group isomorphism.",
+      "dependencies": "Mathlib’s polynomial Galois group implements rational splitting-field automorphisms and its multiplicative equivalence type supplies the group isomorphism.",
+      "hypotheses": "The coefficient field is the rationals in both cases. The construction takes the roots of the whole polynomial and neither irreducibility nor distinct roots is required of that polynomial.",
+      "nonvacuity": "For polynomials that do not split over the rationals the group can be nontrivial. One factor’s Galois group alone does not determine the group of the whole polynomial.",
+      "quantifiers": "The group construction is applied separately to the entire input and witness polynomials. The conclusion requires existence of a multiplicative equivalence between the groups.",
+      "scope_and_credit": "Section 2 gives the Galois group convention used in Question 2. The cubic and quartic results in the neighboring dossiers deal with individual factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connectedness requires a nonempty vertex set. The one-vertex graph suffices for trivial input groups, and a connected input itself is an eligible witness.",
+      "clause": "connected-witness",
+      "conclusion": "Both connectivity and group isomorphism must hold for the same witness graph. The finite graph question is formalized in the affirmative direction, allowing proof or disproof.",
+      "definitions": "The witness is a finite simple graph with Mathlib graph connectedness. The second conjunct asks for an abstract isomorphism of rational domination Galois groups.",
+      "dependencies": "The text uses the Mathlib connectedness predicate and multiplicative equivalence, independently of the construction by edge insertion in Proposition 4.6.",
+      "hypotheses": "There is no extra restriction on the input, such as having a domination-covered vertex in each connected component. There is no required relation between the two vertex counts.",
+      "nonvacuity": "Merely forming a disjoint union or matching one polynomial factor gives no connected witness for an arbitrary input graph and its entire Galois group.",
+      "quantifiers": "After each input graph is chosen, there must exist an independently quantified vertex count and a graph on that many vertices. A graph witness may depend on the input.",
+      "scope_and_credit": "This is the conclusion of the original numbered Question 2 by Cosme-Álvarez and Zenteno. Remark 3 limits the paper’s construction and does not assert a counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "126a3d9cadec25f916c3ddeed71e0d66d99f3daf2b5e214df5df3b3213ec089d",
+  "repository": "lean4human/L4H-20261211-023110-4B44-ConnectedRealizationsOfDominationGaloisGroups",
+  "reviewer_operation": "site-review-Ahu4KF_aD2pjP0aQge1Sho4CSyuetemIyF-cSfxYz-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript registers the complete Question 2 from page 14 of the cited version. The clauses cover finite graph realizability, the domination predicate, summation over all dominating subsets, the rational splitting-field Galois group of the whole polynomial, and the existence and connectedness of a witness with an isomorphic group. Quantifying over realization graphs is equivalent to quantifying over already realizable finite groups. No hypothesis from Proposition 4.6 or from the separate factor-realization problems enters the target.",
+  "source_digest": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b",
+  "target_id": "proposition"
+}
