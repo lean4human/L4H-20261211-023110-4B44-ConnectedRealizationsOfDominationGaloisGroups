@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If a finite group $\\Gamma$ is isomorphic to $\\operatorname{Gal}_{\\mathbb Q}(D(G,x))$ for some finite simple graph $G$,",
+      "id": "input-realization",
+      "lean_fragment": "exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if every vertex in $V(G)\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-sets",
+      "lean_fragment": "(Finset.univ.filter fun S : Finset (Fin n) =>\n        ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial is\n$$D(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ dominates }G}} x^{|S|}.$$",
+      "id": "weighted-polynomial",
+      "lean_fragment": "let dominationPolynomial (n : ℕ) (G : SimpleGraph (Fin n)) : Polynomial ℚ :=\n    Finset.sum\n      (Finset.univ.filter fun S : Finset (Fin n) =>\n        ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u)\n      (fun S => Polynomial.X ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a polynomial $f\\in\\mathbb Q[x]$, write $\\operatorname{Gal}_{\\mathbb Q}(f)$ for the Galois group over $\\mathbb Q$ of its splitting field.",
+      "id": "splitting-field-galois-group",
+      "lean_fragment": "Nonempty (Polynomial.Gal (dominationPolynomial n G) ≃*\n          Polynomial.Gal (dominationPolynomial m H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there exist a finite connected simple graph $H$ such that $\\operatorname{Gal}_{\\mathbb Q}(D(H,x))\\cong\\Gamma$?",
+      "id": "connected-witness",
+      "lean_fragment": "∃ (m : ℕ) (H : SimpleGraph (Fin m)),\n      H.Connected ∧\n        Nonempty (Polynomial.Gal (dominationPolynomial n G) ≃*\n          Polynomial.Gal (dominationPolynomial m H))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full connected realization question for finite simple graphs. It forms the ordinary domination polynomial by counting dominating vertex subsets and asks for a group isomorphism for the two whole polynomials.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed Question 2 in Section 4.2 on page 14 of their 2026 preprint On the inverse Galois problem for domination polynomials. Their Proposition 4.6 gives a conditional construction.",
+      "motivation": "The domination polynomial of a disjoint union is the product of the component polynomials. This motivates asking whether the same splitting-field Galois group always occurs for a connected graph.",
+      "statement": "If a finite group $\\Gamma$ is isomorphic to $\\operatorname{Gal}_{\\mathbb Q}(D(G,x))$ for some finite simple graph $G$, must there exist a finite connected simple graph $H$ such that $\\operatorname{Gal}_{\\mathbb Q}(D(H,x))\\cong\\Gamma$?",
+      "title": "Connected realizations of Galois groups of domination polynomials"
+    },
+    "zh": {
+      "contribution": "形式化目标涵盖有限简单图的完整连通实现问题。它按支配顶点子集的大小计数来定义通常的支配多项式，并要求两个整个多项式的伽罗瓦群同构。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 在 2026 年预印本《On the inverse Galois problem for domination polynomials》第 14 页第 4.2 节提出问题 2，并在命题 4.6 中给出一种有额外条件的构造。",
+      "motivation": "图的不交并的支配多项式等于各连通分量的支配多项式之积。这引出了一个问题，即是否总能用连通图实现同一个分裂域伽罗瓦群。",
+      "statement": "如果有限群 $\\Gamma$ 与某个有限简单图 $G$ 的 $\\operatorname{Gal}_{\\mathbb Q}(D(G,x))$ 同构，是否一定存在有限连通简单图 $H$，使得 $\\operatorname{Gal}_{\\mathbb Q}(D(H,x))\\cong\\Gamma$？",
+      "title": "支配多项式伽罗瓦群的连通图实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023110-4B44-ConnectedRealizationsOfDominationGaloisGroups",
+  "review_scope": {
+    "boundary_cases": "The graph on zero vertices has domination polynomial one and the one-vertex connected graph has domination polynomial equal to the indeterminate. Both have trivial Galois groups. For a connected input, reuse the input with identity isomorphism.",
+    "correspondence": {
+      "conclusion": "There is some finite connected simple graph whose entire rational domination polynomial has a splitting-field Galois group isomorphic to that of the input graph.",
+      "correspondence": "Apply the graph-indexed form to any realization and compose the group isomorphisms to get the source form. Conversely, use the input graph’s own finite Galois group as the group in the source question. Relabel finite vertex sets by finite ordinals.",
+      "definitions": "Section 4 counts dominating vertex subsets by their cardinalities. Section 2 takes the group of rational automorphisms of the splitting field, which is the group of the entire polynomial.",
+      "hypotheses": "The input is any finite simple graph already witnessing realizability of its own domination Galois group. Its connectedness and its number of components are unrestricted.",
+      "reviewer": "site-review-Ahu4KF_aD2pjP0aQge1Sho4CSyuetemIyF-cSfxYz-0",
+      "scope": "This is the independently posed Question 2 by Cosme-Álvarez and Zenteno. The chromatic analogue, the conditional construction in Proposition 4.6, and individual irreducible-factor realizations have different scopes.",
+      "source_statement": "Page 14, Section 4.2, Question 2 of arXiv version 2611.37797v1 asks whether every group already realizable by a domination polynomial has a realization by a connected graph."
+    },
+    "dependencies": "The frozen Lean text imports only Mathlib. Its graph types, finite enumeration, rational polynomials and polynomial Galois groups are standard objects. Proposition 4.6 supplies context and is unnecessary for the formulation.",
+    "domains": "Both graphs are finite, simple and undirected. Their vertex counts vary independently. The coefficients and the base field for the splitting-field Galois groups are rational.",
+    "nonvacuity": "The full vertex set always dominates, including the empty vertex set of the empty graph. Disconnected inputs are admitted. A fixed one-vertex output covers only the trivial group, leaving the general connected realization obligation.",
+    "preparer": "site-publication-1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
+    "reviewer": "site-review-Ahu4KF_aD2pjP0aQge1Sho4CSyuetemIyF-cSfxYz-0",
+    "source_sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b",
+    "target_digest": "17758c120ad9d6bcb6bd3447d79ee00dc7ae843f45c4fc39042f0bca5a8c948e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Question 2 in Section 4.2, Connected products for domination polynomials, on page 14 of arXiv version 2611.37797v1.",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed Question 2 in the cited paper.",
+    "revision": "1a5e7cbc5e22c71b939409f0b7f650e9b0e4895f",
+    "sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b"
+  },
+  "source_digest": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b",
+  "sources": {
+    "README.md": {
+      "sha256": "29f9e8cc732dbaf029f4627036d59ce4d24df352ac1cd86fdd256803842c207b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let dominationPolynomial (n : ℕ) (G : SimpleGraph (Fin n)) : Polynomial ℚ :=\n    Finset.sum\n      (Finset.univ.filter fun S : Finset (Fin n) =>\n        ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u)\n      (fun S => Polynomial.X ^ S.card)\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    ∃ (m : ℕ) (H : SimpleGraph (Fin m)),\n      H.Connected ∧\n        Nonempty (Polynomial.Gal (dominationPolynomial n G) ≃*\n          Polynomial.Gal (dominationPolynomial m H))\n",
+    "state": "preparing",
+    "target_digest": "17758c120ad9d6bcb6bd3447d79ee00dc7ae843f45c4fc39042f0bca5a8c948e"
+  },
+  "target_id": "proposition"
+}
